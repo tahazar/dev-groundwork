@@ -23,6 +23,18 @@ Output: tests in the project's usual test locations, each tagged
   one example, so hard-coding a visible case cannot pass.
 - Detectors and classifiers get a negative case: input that must not
   trigger them.
+- The expected value comes from the criterion's oracle and is written in
+  the test or a fixture next to it. Never read it from the code under
+  test or from the data that code reads.
+- Check what the user would perceive. A look is checked on rendered
+  pixels, a sound on what plays, a feel on measured play. A setting that
+  is supposed to produce the look is not evidence of the look.
+- Each test carries a known-bad case it must reject and a known-good case
+  it must accept. The bad case shows the test can fail; the good case
+  shows it is not failing everything.
+- A test that runs no assertion fails, and a skipped test is reported as
+  a failure unless it carries `groundwork-allow: <reason>`. If the
+  project's runner passes either, fix the runner first.
 
 ## Steps
 

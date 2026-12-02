@@ -24,6 +24,9 @@ wrong and why; do not work around it.
 - Do only task $task (the first unchecked task if none was given).
 - Follow the design. If the design turns out to be wrong, stop and say so;
   changing the design is the user's decision.
+- If the user decides something new during the task, add it to
+  requirements.md as a criterion with its date, and tell the user it
+  needs a test. Do not leave the decision only in the conversation.
 - Reuse what research.md lists. Before adding a helper, search for an
   existing one.
 - Work one tagged test at a time: run it and confirm it fails for the

@@ -33,13 +33,34 @@ could be tested without asking the user again.
 - Each criterion is observable from outside the code: an output, a state
   change, an error message, a timing. "Uses a cache" is a design choice,
   not a criterion; "returns within 50 ms on a repeat call" is a criterion.
+- Each criterion names its oracle: where the expected value comes from.
+  Good oracles are a measurement of a reference, a stated rule from the
+  real world or the domain, a number the user set, or a rendered or
+  recorded output a person has approved. The code under test, and data
+  the code itself reads, are never the oracle: a test that takes its
+  expected value from them can only show the code agrees with itself.
+- Write criteria for what the user sees, hears or feels, not only for the
+  mechanism. "The hole in the glass shows whatever casts the shadow on
+  it" is a criterion; "the hole camera looks along the view ray" is a
+  design choice.
+- List the effects a user perceives together and add a criterion that
+  each pair agrees: a shadow and what shows through a hole in it, a swing
+  and where the struck thing flies, a footstep and its sound, a new
+  material and the look already decided for that place.
 - Include at least one criterion for bad input or failure (EARS "If ...,
   then ...").
 - Put anything the user does not want built under "Out of scope".
 - Questions you could not resolve go under "Open questions" with an owner.
   Do not guess an answer.
 
-## 4. Gate
+## 4. Decisions made later
+
+A decision the user makes after approval, in review or mid-task, is added
+here as a new criterion (or under "Out of scope"), with the date and the
+user's words. A decision kept only in a chat or in notes has no test and
+is easy to lose.
+
+## 5. Gate
 
 Show the user the criteria and ask for approval. On approval, set
 `- Status: approved (<date>, by <user>)`. Do not start research until the

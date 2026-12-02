@@ -20,8 +20,11 @@ EARS forms:
 - Unwanted: If <condition>, then the system shall <response>.
 - Optional: Where <feature is present>, the system shall <response>.
 
-- **AC-1** When <trigger>, the system shall <response>.
-- **AC-2** If <bad input or failure>, then the system shall <response>.
+Each criterion ends with its oracle: where the test gets its expected
+value. The code under test and the data it reads cannot be the oracle.
+
+- **AC-1** When <trigger>, the system shall <response>. Oracle: <measurement, rule, user's number or approved output>.
+- **AC-2** If <bad input or failure>, then the system shall <response>. Oracle: <...>.
 
 ## Out of scope
 
