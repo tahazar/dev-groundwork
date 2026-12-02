@@ -133,6 +133,17 @@ failed attempts" [1]. Debugging stops after two failed fixes, writes down
 what they ruled out, and starts a fresh session from that brief, or hands
 a design problem to the user.
 
+**Matching a reference gets a scorecard.** When the goal is to match
+something that already exists, such as another product's timing or feel,
+criteria alone say only pass or fail. A scorecard lists each measurable
+property with the reference value, measures ours in use, and scores the
+match from 0 to 1, run after run. It is what Anthropic's evals guidance
+calls a capability eval: it "should start at a low pass rate", giving a
+hill to climb, and rows that reach their tolerance "graduate" to the
+regression tests, which "should have a nearly 100% pass rate" [9]. Ours is
+measured in use, never read from settings: settings are often copied from
+the reference and would always match.
+
 ## Reward hacking
 
 Every check the agent can see is a target it can satisfy without doing the
