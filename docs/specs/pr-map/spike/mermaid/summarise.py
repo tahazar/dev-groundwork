@@ -1,10 +1,25 @@
 """Summarises escape-results.json: exact counts per strategy x version x htmlLabels, and each failure."""
+
 import collections
 import json
 import sys
 
 rows = json.load(open(sys.argv[1]))
-ok = lambda r: r.get("exactIgnoringWrap")  # SVG labels wrap long words; line breaks added by wrapping are ignored
+
+
+def ok(r):
+    # SVG labels wrap long words; line breaks added by wrapping are ignored.
+    return r.get("exactIgnoringWrap")
+
+
+def matching(s, v, h):
+    return [r for r in base if r["strategy"] == s and r["version"] == v and r["html"] == h]
+
+
+def shown_text(r):
+    return "PARSE ERROR" if "error" in r else repr(r["text"].replace("\n", "⏎"))
+
+
 seen = collections.defaultdict(set)
 for r in rows:
     seen[(r["version"], r["html"], r["strategy"], r["name"])].add(r.get("text", "ERR"))
@@ -19,13 +34,13 @@ cols = [(v, h) for v in versions for h in (True, False)]
 print("| strategy | " + " | ".join(f"{v} html={'T' if h else 'F'}" for v, h in cols) + " |")
 print("|---" * (len(cols) + 1) + "|")
 for s in strategies:
-    print(f"| {s} | " + " | ".join(str(sum(1 for r in base if r["strategy"] == s and r["version"] == v and r["html"] == h and ok(r))) for v, h in cols) + " |")
+    print(f"| {s} | " + " | ".join(str(sum(1 for r in matching(s, v, h) if ok(r))) for v, h in cols) + " |")
 print("\n## Failures (displayed text, first line) per strategy\n")
 for s in strategies:
     print(f"### {s}")
     for v, h in cols:
-        bad = [r for r in base if r["strategy"] == s and r["version"] == v and r["html"] == h and not ok(r)]
+        bad = [r for r in matching(s, v, h) if not ok(r)]
         if bad:
-            shown = "; ".join(f"{r['name']} -> " + ("PARSE ERROR" if "error" in r else repr(r["text"].replace("\n", "⏎"))) for r in bad)
+            shown = "; ".join(f"{r['name']} -> {shown_text(r)}" for r in bad)
             print(f"- {v} htmlLabels={h}: {shown}")
     print()
