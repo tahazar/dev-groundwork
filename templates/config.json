@@ -8,6 +8,7 @@
   },
   "workarounds": {
     "ignorePaths": [],
-    "extraPatterns": []
+    "extraPatterns": [],
+    "commitPatterns": []
   }
 }
