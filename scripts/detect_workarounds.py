@@ -8,7 +8,9 @@ Scans the diff between a base ref and the working tree for:
 - type-check suppressions (`@ts-ignore`, `# type: ignore`, ...);
 - coverage exclusions (`istanbul ignore`, `pragma: no cover`, ...);
 - any edit to a line that sets a coverage threshold;
-- deleted test files.
+- deleted test files;
+- commit messages since the base that match a project's `commitPatterns`
+  (for rules with no exceptions, such as text a commit must never carry).
 
 Markdown and other prose files are skipped, since documentation names these
 patterns without using them.
@@ -114,6 +116,29 @@ def deleted_tests(root: Path, base: str, test_globs: list[str]) -> list[str]:
     ]
 
 
+def flagged_commits(root: Path, base: str, patterns: list[str]) -> list[tuple[str, str]]:
+    """Return (short sha and subject, matched text) for each commit message since `base` that matches."""
+    if not patterns:
+        return []
+    log = subprocess.run(
+        ["git", "log", "--format=%h %s%x00%B%x01", f"{base}..HEAD"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    found = []
+    for entry in log.split("\x01"):
+        if "\x00" not in entry:
+            continue
+        title, body = entry.strip("\n").split("\x00", 1)
+        for pattern in patterns:
+            match = re.search(pattern, body)
+            if match:
+                found.append((title, match.group(0)))
+    return found
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--base", default="origin/main", help="ref to compare against (default origin/main)")
@@ -136,6 +161,13 @@ def main(argv: list[str] | None = None) -> int:
     findings += [
         ("deleted-test", name, "file deleted", None) for name in deleted_tests(root, base, config["testGlobs"])
     ]
+    try:
+        commits = flagged_commits(root, base, list(workarounds.get("commitPatterns", [])))
+    except subprocess.CalledProcessError as exc:
+        print(f"git log failed: {exc.stderr.strip()}", file=sys.stderr)
+        return 2
+    # A commit message cannot carry an allow marker that excuses itself.
+    findings += [("commit-message", title, f"matches {text!r}", None) for title, text in commits]
 
     blocking = 0
     for kind, path, text, allow in findings:

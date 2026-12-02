@@ -94,7 +94,12 @@ as a criterion, so it gets a test instead of living only in a chat.
 
 **Hooks, not instructions, for rules that must always hold.** Instructions
 in CLAUDE.md are advisory; hooks run every time [1]. The project's checks
-and the test lock are hooks.
+and the test lock are hooks. Where an agent host does not load plugins,
+the hooks do not run, so CI carries the checks, and each rule with no
+exceptions becomes a pattern a check enforces (`extraPatterns` for code,
+`commitPatterns` for commit messages). Claude Code's guide puts it this
+way: "your 'never' rules belong in deny rules or hooks" [1]. A rule left
+as an instruction is a guideline the agent may decide does not apply.
 
 **Check at the commit, not on every edit.** Code is often half-finished in
 the middle of a change: an import before its use, a rename before its

@@ -64,9 +64,11 @@ cp -R ${CLAUDE_PLUGIN_ROOT}/scripts/pr_map/*.py ${CLAUDE_PLUGIN_ROOT}/scripts/pr
   (CLAUDE.md, CONTRIBUTING.md, review guides, ADRs) and add the
   project-specific ones under the last heading. Do not duplicate rules that
   already live elsewhere; reference the file instead.
-- If the project uses GitHub Actions, copy
-  `${CLAUDE_PLUGIN_ROOT}/templates/ci/groundwork.yml` to
-  `.github/workflows/groundwork.yml`. Keep the pinned action SHA.
+- Copy `${CLAUDE_PLUGIN_ROOT}/templates/ci/groundwork.yml` to
+  `.github/workflows/groundwork.yml`. Keep the pinned action SHA. If the
+  project has no GitHub Actions yet, ask the user before adding it: it is
+  the only guard that runs for agents that do not load the plugin (step
+  6), and it uses the account's Actions minutes.
 
 ## 4. Point CLAUDE.md at the pipeline
 
@@ -81,7 +83,38 @@ Skip the first three stages only when the change fits in one sentence.
 Project rules: `.groundwork/project-rules.md`.
 ```
 
-## 5. Check it works
+## 5. Rules with no exceptions
+
+Ask the user which rules must hold every time, with no exceptions (for
+example, text a commit must never carry, or files that must never be
+edited). An instruction is a guideline the agent may decide does not
+apply; a check is not. Put each such rule where a check enforces it:
+
+- text that must never appear in code: a regex in
+  `workarounds.extraPatterns`;
+- text that must never appear in a commit message: a regex in
+  `workarounds.commitPatterns`;
+- anything else: a hook, a deny rule in `.claude/settings.json`, or a CI
+  step.
+
+Keep the list short. A preference belongs in the project rules, not here.
+
+## 6. Agents that do not load the plugin
+
+Cloud sessions, headless runs with `--bare`, and other agent hosts may not
+load plugins, so the hooks (test lock, checks before each commit) do not
+run there. In those projects:
+
+- The CI workflow from step 3 is the enforcement layer; keep it required
+  on pull requests.
+- Copy `${CLAUDE_PLUGIN_ROOT}/templates/project-instructions.md` into the
+  host's project instructions (for Claude Code on the web, the
+  environment's instructions or `CLAUDE.md`). Fill in the commands and
+  keep it under 40 lines: every line costs attention on every task.
+- The test lock becomes a review rule: the `code-reviewer` blocks a test
+  weakened in the same change as the code it tests.
+
+## 7. Check it works
 
 - `python3 .groundwork/bin/detect_workarounds.py --base origin/<default branch>` runs.
 - Run the `onCommit` command once by hand and confirm it passes on the

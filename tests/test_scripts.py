@@ -337,6 +337,39 @@ class WorkaroundTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
 
+class CommitMessagePatternTests(unittest.TestCase):
+    """`workarounds.commitPatterns` are checked against commit messages since the base."""
+
+    def setUp(self):
+        self.repo = Repo({"workarounds": {"commitPatterns": [r"(?i)co-authored-by:\s*claude"]}})
+        git(self.repo.root, "branch", "base")
+
+    def tearDown(self):
+        self.repo.close()
+
+    def commit_and_detect(self, message: str) -> tuple[int, str]:
+        self.repo.write("src/a.py", "a = 1\n")
+        self.repo.commit(message)
+        return run_main(detect_workarounds.main, ["--base", "base"])
+
+    def test_matching_commit_message_is_flagged(self):
+        code, out = self.commit_and_detect("Add a\n\nCo-Authored-By: Claude <noreply@anthropic.com>")
+        self.assertEqual(code, 1, out)
+        self.assertIn("commit-message", out)
+        self.assertIn("Add a", out)
+
+    def test_clean_commit_message_passes(self):
+        code, out = self.commit_and_detect("Add a\n\nCo-Authored-By: Sam <sam@example.com>")
+        self.assertEqual(code, 0, out)
+
+    def test_commits_before_the_base_are_not_checked(self):
+        self.repo.write("src/old.py", "old = 1\n")
+        self.repo.commit("Old\n\nCo-Authored-By: Claude <noreply@anthropic.com>")
+        git(self.repo.root, "branch", "-f", "base")
+        code, out = self.commit_and_detect("Add a")
+        self.assertEqual(code, 0, out)
+
+
 class CommitGateTests(unittest.TestCase):
     """The gate runs `onCommit` before `git commit`; the check here is a marker-file test."""
 
