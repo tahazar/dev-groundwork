@@ -1,6 +1,7 @@
 # Design: pr-map
 
-- Status: approved (2026-10-08, by the owner; five fresh-context reviews, the last round of fixes not re-reviewed by the owner's choice)
+- Status: abandoned (2026-12-02, by the owner); see `requirements.md`.
+- Earlier status: approved (2026-10-08, by the owner; five fresh-context reviews, the last round of fixes not re-reviewed by the owner's choice)
 - Requirements: `requirements.md`; research: `research.md`
 
 ## Context

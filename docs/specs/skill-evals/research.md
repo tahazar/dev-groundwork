@@ -691,11 +691,13 @@ owner.
   source: file:tests_pr_map/helpers.py
   tier: 1
   quote: class MapRepo(Repo):
+  override: true when researched; tests_pr_map/ was removed with pr-map on 2026-12-02 and is in git history
 - id: C55b
   claim: The pr-map test helpers import Repo and git from tests/test_scripts.py.
   source: file:tests_pr_map/helpers.py
   tier: 1
   quote: from test_scripts import Repo, git
+  override: true when researched; tests_pr_map/ was removed with pr-map on 2026-12-02 and is in git history
 - id: C56
   claim: The CI workflow runs the unit tests under tests/.
   source: file:.github/workflows/ci.yml
