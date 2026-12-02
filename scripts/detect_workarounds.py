@@ -108,12 +108,20 @@ def allow_replaced_thresholds(
 
 
 def deleted_tests(root: Path, base: str, test_globs: list[str]) -> list[str]:
-    out = diff_against(root, base, "--name-status", "--no-renames")
-    return [
-        name
-        for status, name in (line.split("\t", 1) for line in out.splitlines() if "\t" in line)
-        if status == "D" and matches_any(name, test_globs)
-    ]
+    """Return test files that were deleted, or moved to a path the test globs do not match.
+
+    A rename counts only when git pairs the two files at its default 50% similarity,
+    so a test rewritten under a new name still shows as a deletion.
+    """
+    out = diff_against(root, base, "--name-status", "-M")
+    removed = []
+    for line in out.splitlines():
+        status, *paths = line.split("\t")
+        if status == "D" and matches_any(paths[0], test_globs):
+            removed.append(paths[0])
+        elif status.startswith("R") and matches_any(paths[0], test_globs) and not matches_any(paths[1], test_globs):
+            removed.append(paths[0])
+    return removed
 
 
 def flagged_commits(root: Path, base: str, patterns: list[str]) -> list[tuple[str, str]]:

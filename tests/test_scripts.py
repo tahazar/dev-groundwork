@@ -280,6 +280,24 @@ class WorkaroundTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("deleted-test", out)
 
+    def test_test_renamed_to_another_test_path_passes(self):
+        git(self.repo.root, "mv", "test/a.test.ts", "test/a_renamed.test.ts")
+        code, out = self.run_detect()
+        self.assertEqual(code, 0, out)
+
+    def test_test_moved_out_of_the_test_globs_is_flagged(self):
+        git(self.repo.root, "mv", "test/a.test.ts", "src/a_old.ts")
+        code, out = self.run_detect()
+        self.assertEqual(code, 1)
+        self.assertRegex(out, r"deleted-test\s+test/a.test.ts")
+
+    def test_rename_that_rewrites_the_test_is_flagged(self):
+        git(self.repo.root, "mv", "test/a.test.ts", "test/b.test.ts")
+        self.repo.write("test/b.test.ts", 'describe("unrelated", () => { expect(true).toBe(true); });\n')
+        code, out = self.run_detect()
+        self.assertEqual(code, 1)
+        self.assertIn("deleted-test", out)
+
     def test_allow_marker_passes_with_reason(self):
         self.repo.write(
             "src/a.ts", "// @ts-ignore groundwork-allow: upstream types are wrong, see #12\nexport const a = 1;\n"
