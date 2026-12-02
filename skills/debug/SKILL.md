@@ -16,7 +16,8 @@ away is a guess, and a guess that happens to pass hides the real cause.
   For a CI failure, read the job log, not just the check's title.
 - Reproduce it locally with one command and keep the output. If it does not
   reproduce, find out what differs (environment, versions, data, order of
-  tests) before going further. "Flaky" is a symptom, not a cause.
+  tests) before going further. "Flaky" is a symptom, not a cause: run the
+  test ten times and report how many passed before looking for one.
 - Check whether the base branch fails the same way, in a separate worktree
   (`git worktree add <scratch dir> origin/main`) rather than by switching
   or stashing the current tree. If it fails there too, the cause is not in
@@ -57,11 +58,20 @@ A timing problem is fixed by waiting for the condition that matters, not by
 a longer sleep. If no signal exists, the delay says what it waits for and
 why there is no signal.
 
-## 5. Stop after three failed fixes
+## 5. Stop after two failed fixes
 
-If three fixes have not worked, stop. Repeated fixes that each move the
-problem somewhere else point to a design problem, and changing the design
-is the user's decision. Report what you tried and what each attempt showed.
+If two fixes have not worked, stop. Each failed attempt stays in the
+context and pulls the next attempt toward it, so a third try in the same
+session tends to repeat the first two.
+
+1. Write down what each attempt changed and what it showed.
+2. If the attempts point to a design problem (each fix moves the problem
+   somewhere else), report to the user: changing the design is their
+   decision.
+3. Otherwise, write a new brief from what the attempts ruled out: the
+   symptom, the evidence, what is now known not to be the cause, and the
+   next hypothesis. Start a fresh session (`/clear`) from that brief.
+4. If that round also fails twice, stop and report to the user.
 
 ## Output
 

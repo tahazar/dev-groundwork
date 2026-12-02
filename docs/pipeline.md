@@ -109,6 +109,24 @@ and stays the source of truth.
 code is not anchored on the author's reasoning [1]. A reviewer asked to find
 gaps will report some even in sound work, so it reports only findings that
 affect correctness or the stated criteria [1].
+The reviewers can read files but not edit them or run commands. A
+reviewer that can edit tends to fix what it finds, and then it is no
+longer independent of the change. Claude Code's guide gives the same
+example: a reviewer with `tools: Read, Grep, Glob`, a limit "enforced by
+Claude Code rather than requested in a prompt" [1].
+
+**Watch the result before reviewing it.** Tests and type checks miss what
+a person notices at once. Claude Code's guide says that running the app
+and looking at the result "catches the kind of problem that tests and
+typechecks miss" [1]. For anything people see, hear or feel, review starts
+by running it at full speed and enlarging the area the change affects.
+
+**Stop after two failed fixes and start fresh.** Each failed attempt stays
+in the context and pulls the next one toward it. Claude Code's guide: "a
+third correction mostly adds to a conversation that already contains two
+failed attempts" [1]. Debugging stops after two failed fixes, writes down
+what they ruled out, and starts a fresh session from that brief, or hands
+a design problem to the user.
 
 ## Reward hacking
 
