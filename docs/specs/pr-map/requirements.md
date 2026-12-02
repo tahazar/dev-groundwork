@@ -1,6 +1,9 @@
 # Requirements: pr-map
 
-- Status: approved (2026-10-07, by the owner)
+- Status: abandoned (2026-12-02, by the owner). The code was removed; this
+  spec, the research and `trial.md` stay as a record. Revision 2 (a file map
+  and per-file sections) was drafted on the closed pull request #23.
+- Earlier status: approved (2026-10-07, by the owner)
 - Requested by: the owner, 2026-10-07: "adding a GitHub action to generate a
   visual in our PRs to enable quick code reviews", inspired by Etchpad
   ("every wire a reference that actually exists ... never hallucinated").

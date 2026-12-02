@@ -201,6 +201,7 @@ Added 2026-10-07 after the fifth design review.
   source: file:scripts/detect_workarounds.py
   tier: 1
   quote: base = git(root, "merge-base", args.base, "HEAD").strip()
+  override: true when researched on 2026-10-07; pr-map task 1 moved this line into groundwork_config.merge_base, as the design asked
 - id: C3
   claim: The setup skill copies check scripts into the project with a cp line that names the scripts individually.
   source: file:skills/setup/SKILL.md
