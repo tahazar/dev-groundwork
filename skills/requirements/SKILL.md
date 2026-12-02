@@ -47,6 +47,13 @@ could be tested without asking the user again.
   each pair agrees: a shadow and what shows through a hole in it, a swing
   and where the struck thing flies, a footstep and its sound, a new
   material and the look already decided for that place.
+- When the goal is to match a reference (another product's timing or
+  feel, a published benchmark), also start
+  `<specDir>/$feature/scorecard.md` from
+  `${CLAUDE_PLUGIN_ROOT}/templates/spec/scorecard.md`: one row per
+  measurable property, with the reference value, its source and a
+  tolerance. The score shows progress toward the reference; criteria
+  still decide what is done.
 - Include at least one criterion for bad input or failure (EARS "If ...,
   then ...").
 - Put anything the user does not want built under "Out of scope".
