@@ -72,6 +72,26 @@ instead of what was asked. Tests the implementer writes and then grades
 itself against can share its mistakes. The tests are reviewed by you,
 traced to criteria by a script, and locked while implementation runs.
 
+**Every test needs an oracle the code does not supply.** A test that takes
+its expected value from the code under test, or from the data that code
+reads, passes whenever the code agrees with itself, including when both
+are wrong. So each criterion names its oracle: a measurement of a
+reference, a stated rule, a number the user set, or an output a person
+approved. Anthropic's guidance on evaluating agents says "it's often
+better to grade what the agent produced, not the path it took", and to
+"Test both the cases where a behavior *should* occur and where it
+*shouldn't*" [9]. Each test therefore has a known-bad case it rejects and a
+known-good case it accepts. For work people see or hear, the output is
+the rendered or played result: Claude Code's guide lists "A browser
+screenshot next to the mockup" as a check Claude can run [1].
+
+**Criteria describe what the user perceives.** Checks on each part can all
+pass while the parts disagree: a shadow falls on a hole that shows
+nothing behind it, or a struck object flies against the swing. The
+requirements interview lists effects a user perceives together and adds a
+criterion that each pair agrees. A decision the user makes later is added
+as a criterion, so it gets a test instead of living only in a chat.
+
 **Hooks, not instructions, for rules that must always hold.** Instructions
 in CLAUDE.md are advisory; hooks run every time [1]. The project's checks
 and the test lock are hooks.
@@ -164,3 +184,6 @@ Retrieved 2026-10-07 unless noted.
    `skills/verification-before-completion`, MIT license.
    https://github.com/obra/superpowers (Tier 1 for what the skills say;
    adapted, not copied)
+9. Anthropic, "Demystifying evals for AI agents," January 2026.
+   https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+   (Tier 1; retrieved 2026-12-02)

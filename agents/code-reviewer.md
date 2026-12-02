@@ -25,7 +25,13 @@ Check, in this order:
 2. **Acceptance criteria.** For each AC, find the test tagged
    `[<feature> AC-n]` and judge whether it would fail if the behavior were
    wrong. A test that cannot fail, or that checks something other than the
-   criterion, is blocking.
+   criterion, is blocking. Also blocking:
+   - the expected value is read from the code under test, from a record
+     the code writes about itself, or from the data file the code reads,
+     instead of the criterion's oracle;
+   - a visual, audio or feel criterion is checked through settings or
+     parameters instead of the rendered, played or measured output;
+   - the test has no known-bad case it rejects.
 3. **Design conformance.** The code follows the approved design. A
    deviation is blocking unless the design was updated and approved.
 4. **Reuse.** The change does not duplicate code the repository already

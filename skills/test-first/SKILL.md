@@ -17,7 +17,11 @@ step 2. If a new test is needed, stop and tell the user.
 ## 1. Red
 
 - Write one test for the behavior the change adds or the bug breaks. For a
-  bug, the test reproduces the reported symptom, not an internal detail.
+  bug, the test reproduces the reported symptom as the user saw it, not
+  an internal detail.
+- Take the expected value from outside the code: the bug report, a
+  measurement, a stated rule or a number the user set. A value read from
+  the code under test makes the test agree with the bug.
 - Use real code. Fake process boundaries the way the project already does;
   never mock the unit under test.
 - Run it. It must fail, and fail for the expected reason: the behavior is

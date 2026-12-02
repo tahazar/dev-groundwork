@@ -23,5 +23,13 @@ needs a written justification in the design's "Project rules check".
 9. **Evidence before claims.** "Passes", "fixed" and "done" are said only
    after running the command that shows it, in the same session. A bug
    fix's test is shown failing without the fix.
+10. **Tests have an outside oracle.** A test's expected value comes from a
+    measurement, a stated rule, a number the user set or an approved
+    output, never from the code under test or the data it reads. Each
+    test has a known-bad case it rejects and a known-good case it
+    accepts.
+11. **A test that asserts nothing fails.** The runner fails a test that
+    ran no assertion, and reports a skipped test as a failure unless it
+    carries a written reason.
 
 <Add project-specific rules below: boundaries, licensing, performance limits.>
